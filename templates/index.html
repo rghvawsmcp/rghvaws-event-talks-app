@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-logo">
+                <svg class="bq-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2005/svg">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z" fill="currentColor"/>
+                    <path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="header-text">
+                    <h1>BigQuery Release Notes</h1>
+                    <p class="subtitle">Live updates, changes, and features from Google Cloud BigQuery</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <svg class="icon refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats / Dashboard Summary -->
+        <section class="stats-grid">
+            <div class="stat-card" data-filter="all">
+                <div class="stat-info">
+                    <span class="stat-label">Total Updates</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                </div>
+                <div class="stat-icon-wrapper bg-all">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="stat-card" data-filter="Feature">
+                <div class="stat-info">
+                    <span class="stat-label">Features</span>
+                    <span class="stat-value text-feature" id="stat-feature">0</span>
+                </div>
+                <div class="stat-icon-wrapper bg-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+            </div>
+            <div class="stat-card" data-filter="Announcement">
+                <div class="stat-info">
+                    <span class="stat-label">Announcements</span>
+                    <span class="stat-value text-announcement" id="stat-announcement">0</span>
+                </div>
+                <div class="stat-icon-wrapper bg-announcement">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </div>
+            </div>
+            <div class="stat-card" data-filter="Issue">
+                <div class="stat-info">
+                    <span class="stat-label">Issues & Sunset</span>
+                    <span class="stat-value text-issue" id="stat-issue">0</span>
+                </div>
+                <div class="stat-icon-wrapper bg-issue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Filters bar -->
+        <section class="controls-panel">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search release notes (e.g. JSON, pricing, vector)..." autocomplete="off">
+            </div>
+            
+            <div class="filter-actions">
+                <div class="pill-group" id="category-pills">
+                    <button class="pill active" data-filter="all">All</button>
+                    <button class="pill" data-filter="Feature">Features</button>
+                    <button class="pill" data-filter="Announcement">Announcements</button>
+                    <button class="pill" data-filter="Issue">Issues</button>
+                    <button class="pill" data-filter="Deprecation">Deprecations</button>
+                </div>
+                
+                <div class="sort-wrapper">
+                    <label for="sort-select">Sort:</label>
+                    <select id="sort-select" class="select-dropdown">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area / Timeline -->
+        <main class="timeline-container">
+            <!-- Timeline Center Line -->
+            <div class="timeline-line"></div>
+            
+            <!-- Notes Feed -->
+            <div id="notes-feed">
+                <!-- Shimmer Skeletons (rendered on load) -->
+                <div class="shimmer-card">
+                    <div class="shimmer-dot"></div>
+                    <div class="shimmer-header">
+                        <div class="shimmer-pill"></div>
+                        <div class="shimmer-line short"></div>
+                    </div>
+                    <div class="shimmer-content">
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line medium"></div>
+                    </div>
+                </div>
+                <div class="shimmer-card">
+                    <div class="shimmer-dot"></div>
+                    <div class="shimmer-header">
+                        <div class="shimmer-pill"></div>
+                        <div class="shimmer-line short"></div>
+                    </div>
+                    <div class="shimmer-content">
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                <h3>No Release Notes Found</h3>
+                <p>Try adjusting your filters or search keywords.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Twitter Composer Modal -->
+    <div id="tweet-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <svg class="twitter-icon-blue" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <h2>Compose Tweet</h2>
+                </div>
+                <button id="close-modal-btn" class="modal-close-btn" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tweet-preview-container">
+                    <div class="preview-header">
+                        <div class="user-avatar">BQ</div>
+                        <div class="user-info">
+                            <span class="user-name">BigQuery Hub</span>
+                            <span class="user-handle">@BigQueryNotes</span>
+                        </div>
+                    </div>
+                    <div class="preview-content">
+                        <textarea id="tweet-textarea" rows="6" maxlength="280"></textarea>
+                    </div>
+                </div>
+                <div class="modal-controls">
+                    <div class="char-counter">
+                        <span id="char-count">0</span>/280
+                    </div>
+                    <div class="modal-buttons">
+                        <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                        <button id="modal-tweet-btn" class="btn btn-tweet">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="icon">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <span>Tweet Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">Copied to clipboard!</div>
+
+    <!-- App Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
